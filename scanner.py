@@ -5,11 +5,12 @@ class Traffic:
        
         self.test_origin = "https://evil-attacker-domain.com"
 
-    def request(self, flow: http.HTTPFlow) -> None:
+    def request(self, flow):
+        print(flow.request.pretty_url)
        
-        flow.request.headers["Origin"] = self.test_origin
+        flow.request.headers["origin"] = self.test_origin
 
-    def response(self, flow: http.HTTPFlow) -> None:
+    def response(self, flow):
        
         allow_origin = flow.response.headers.get("Access-Control-Allow-Origin", "")
         allow_credentials = flow.response.headers.get("Access-Control-Allow-Credentials", "")
@@ -23,7 +24,7 @@ class Traffic:
       
         if reflected_origin or wildcard_with_creds:
            
-            print("🚨 POTENTIAL CORS VULNERABILITY DETECTED 🚨")
+            print("POTENTIAL CORS VULNERABILITY DETECTED ")
            
 
 addons = [Traffic()]
