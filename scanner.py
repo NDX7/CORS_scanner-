@@ -28,3 +28,4 @@ class Traffic:
            
 
 addons = [Traffic()]
+os.system(f"mitmdump -s {__file__}")##loop infnity cut 
