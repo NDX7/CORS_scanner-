@@ -1,4 +1,7 @@
+import os 
+import subprocess
 from mitmproxy import http
+
 
 class Traffic:
     def __init__(self):
@@ -28,4 +31,7 @@ class Traffic:
            
 
 addons = [Traffic()]
-os.system(f"mitmdump -s {__file__}")##loop infnity cut 
+if __name__=="__main__":
+    
+    subprocess.run(["mitmdump","-s",__file__])
+    
