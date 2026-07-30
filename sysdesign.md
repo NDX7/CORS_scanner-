@@ -1,4 +1,5 @@
-
+# improvemnts needed
+## auto crawling ,other methods option(preflight),effcient proxy
 # flaws in current design
 ## Analysis of the `mitmproxy` CORS Scanner Script
 
