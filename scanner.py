@@ -33,5 +33,5 @@ class Traffic:
 addons = [Traffic()]
 if __name__=="__main__":
     
-    subprocess.run(["mitmdump","-s",__file__])
+    subprocess.run(["mitmdump","-q","-s",__file__])
     
